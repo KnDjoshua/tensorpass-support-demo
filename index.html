@@ -120,7 +120,7 @@ h2 { margin-bottom: 0; font-family: 'Playfair Display', Georgia, serif; font-siz
 .preview-test{margin:0 0 38px;padding:20px;border:1px solid #cad8c9;border-radius:14px;background:white}.preview-test label{display:block;font-weight:700;margin:12px 0}.preview-test input{padding:12px;width:100%;font:inherit;border:1px solid #aebbb3;border-radius:8px}.preview-test button{margin:12px 0;padding:12px 18px;border:0;border-radius:8px;color:white;background:#1f6a54;font:inherit;cursor:pointer}.preview-test #results{line-height:1.6;color:#394750}.preview-banner{padding:12px 19px;background:#e6eee7;color:#164b3c;font-size:14px;text-align:center}</style>
   </head>
   <body>
-    <div class="preview-banner"><strong>Interactive preview:</strong> FAQ search works. Live AI chat is not connected or tested.</div>
+    <div class="preview-banner"><strong>Interactive preview:</strong> FAQ search works. AI Connect chat is experimental and not yet tested.</div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Pages and Places home">
@@ -134,7 +134,7 @@ h2 { margin-bottom: 0; font-family: 'Playfair Display', Georgia, serif; font-siz
       <section class="hero" id="top" aria-labelledby="hero-title">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> HELP CENTRE <span class="eyebrow-separator">/</span> DEMO SHOP</p>
         <h1 id="hero-title">Good help should be<br /><span>easy to find.</span></h1>
-        <p class="hero-copy">Browse the sample shop policies below and try the FAQ search. This preview does not connect to a live AI assistant.</p>
+        <p class="hero-copy">Browse the sample shop policies below and try the FAQ search. The experimental AI Connect chat has not yet been tested.</p>
         <a class="hero-link" href="#faq">Browse common questions <span aria-hidden="true">↓</span></a>
         <div class="hero-art" aria-hidden="true">
           <div class="book book-back"></div>
@@ -167,7 +167,7 @@ h2 { margin-bottom: 0; font-family: 'Playfair Display', Georgia, serif; font-siz
 
       <aside class="demo-note" aria-label="Demo and privacy note">
         <span class="note-mark" aria-hidden="true">i</span>
-        <p><strong>Portfolio demo.</strong> Pages & Places is fictional. The full demo is intended to use AI Connect, but its live AI chat is not connected in this preview. The shop has no checkout, order records, or live support. Please don’t enter private order or payment details.</p>
+        <p><strong>Portfolio demo.</strong> Pages & Places is fictional. The full demo is intended to use AI Connect, but its AI Connect chat is experimental and has not yet been tested. The shop has no checkout, order records, or live support. Please don’t enter private order or payment details.</p>
       </aside>
     </main>
 
@@ -175,7 +175,15 @@ h2 { margin-bottom: 0; font-family: 'Playfair Display', Georgia, serif; font-siz
       <span>Pages & Places <span aria-hidden="true">·</span> Fictional shop</span>
       <span>Built as an AI Connect portfolio demonstration</span>
     </footer>
-    <div id="help-chat" hidden></div>
+        <aiconnect-chat
+      id="help-chat"
+      variant="popup"
+      heading="Pages & Places help"
+      launcher-label="Ask the shop"
+      credit
+      system="You are the helpful support assistant for the fictional Pages & Places demo shop. Before answering a store-policy question, call search_support_faq with a short search phrase. Use only the returned FAQ entries. If there are no matches, say the demo FAQ does not cover it and do not guess. This page has no real orders, tracking, customer accounts, checkout, or live support. Never claim to have checked one. Do not request or repeat passwords, card data, addresses, or other private details. Say clearly that the shop and policies are fictional when that matters. Keep replies warm, brief, and practical."
+      suggestions='["How long does shipping take?", "What is the return window?", "Can you look up my order?"]'>
+    </aiconnect-chat>
   <script>/* Local, read-only FAQ data and tool source for the Pages & Places demo. */
 (function exposeFaq(root, factory) {
   const api = factory();
@@ -322,5 +330,5 @@ h2 { margin-bottom: 0; font-family: 'Playfair Display', Georgia, serif; font-siz
   chat.tools = faq.createTools();
 })();
 </script><script>
-document.getElementById('search-button').addEventListener('click',function(){const r=window.PagesPlacesFaq.searchFaq(document.getElementById('preview-query').value), d=document.getElementById('results');d.replaceChildren();if(r.error){d.textContent=r.error;return}if(!r.results.length){d.textContent='No sample answer found.';return}r.results.forEach(x=>{const a=document.createElement('article'),h=document.createElement('strong'),p=document.createElement('p');h.textContent=x.question;p.textContent=x.answer;a.append(h,p);d.append(a)})});</script></body>
+document.getElementById('search-button').addEventListener('click',function(){const r=window.PagesPlacesFaq.searchFaq(document.getElementById('preview-query').value), d=document.getElementById('results');d.replaceChildren();if(r.error){d.textContent=r.error;return}if(!r.results.length){d.textContent='No sample answer found.';return}r.results.forEach(x=>{const a=document.createElement('article'),h=document.createElement('strong'),p=document.createElement('p');h.textContent=x.question;p.textContent=x.answer;a.append(h,p);d.append(a)})});</script><script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" data-site-key="tpk_1Ovhg66395VcfU3C4pKusgEQ" defer></script></body>
 </html>
